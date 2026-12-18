@@ -1,0 +1,5 @@
+# Portable text handling; preserve historical evidence bytes.
+* text=auto
+.qortara/*.jsonl -text
+docs/qortara/** -text
+docs/qortara-template-pin.json -text
