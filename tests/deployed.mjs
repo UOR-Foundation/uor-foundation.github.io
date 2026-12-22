@@ -49,6 +49,16 @@ for (const file of ['install.sh', 'install.ps1', 'LICENSE-MIT']) {
   });
 }
 
+test('/forge/app/ serves the committed page and its target answers', {skip: !live}, async () => {
+  const {response, bytes} = await get('/forge/app/');
+  assert.equal(response.status, 200);
+  assert.equal(sha256(bytes), sha256(committed('forge/app/index.html')));
+  const to = committed('forge/app/index.html').toString().match(/http-equiv="refresh" content="0; url=([^"]+)"/)[1];
+  const target = await fetch(to, {redirect: 'follow'});
+  await target.arrayBuffer();
+  assert.equal(target.status, 200, to);
+});
+
 test('an unknown address gets the committed fallback page with status 404', {skip: !live}, async () => {
   for (const address of ['/no-such-former-site/', '/q/app.holo', '/5-Levels-of-UOR/', '/PrismPM/audit/']) {
     const {response, bytes} = await get(address);

@@ -34,6 +34,8 @@ var kept = ["atlas-embeddings", "calculator-example", "foundry-web", "holo-searc
 // Project sites served here today. Their paths are case sensitive, so a link
 // that spells one differently is sent to the same page under the exact name.
 var sites = ["Lifters", "community", "compression", "foundry", "prism", "prism-registry", "prismpm", "template", "uor-framework", "uor-r4"];
+// Project sites that were renamed. A link keeps its path under the new name.
+var renamed = {"forge": "foundry"};
 var parts = location.pathname.split("/");
 var first = parts[1] || "";
 var name = first.toLowerCase();
@@ -43,6 +45,8 @@ var site = sites.filter(function (s) { return s.toLowerCase() === name; })[0];
 var landing = rest === "" || rest === "index.html";
 if (site) {
   if (site !== first) { location.replace("https://uor-foundation.github.io/" + site + "/" + rest + tail); }
+} else if (renamed[name]) {
+  location.replace("https://uor-foundation.github.io/" + renamed[name] + "/" + rest + tail);
 } else if (kept.indexOf(name) >= 0 && !landing) {
   location.replace(archive + name + "/" + rest + tail);
 } else if (moved[name]) {
