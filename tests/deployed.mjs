@@ -63,3 +63,14 @@ test('live project sites still answer at their exact names', {skip: !live}, asyn
     assert.equal(response.status, 200, address);
   }
 });
+
+test('every archived build the fallback sends links to still answers', {skip: !live}, async () => {
+  const kept = JSON.parse(committed('404.html').toString().match(/var kept = (\[[^\]]+\]);/)[1]);
+  const known = {q: 'app.holo'}; // q published a kernel and no index page
+  for (const name of kept) {
+    const address = `https://the-uor-foundation-archive.github.io/${name}/${known[name] ?? ''}`;
+    const response = await fetch(address);
+    await response.arrayBuffer();
+    assert.equal(response.status, 200, address);
+  }
+});
