@@ -3,3 +3,7 @@
 .qortara/*.jsonl -text
 docs/qortara/** -text
 docs/qortara-template-pin.json -text
+# Installer copies are pinned by digest: check them out byte for byte.
+UORust/install.sh -text
+UORust/install.ps1 -text
+UORust/LICENSE-MIT -text

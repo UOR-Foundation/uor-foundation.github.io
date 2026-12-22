@@ -10,6 +10,7 @@ This is the producer's verification map, not the recipient's accepted map in
 | Export and bootstrap | `python3 tests/neutral-template/test_seed.py` | Export equals committed seed; fresh recipient and docs change pass |
 | Governance and architecture | Inspect accepted policy, architecture entrypoints and registered pages; use applicable qualified checks | Exact-revision evidence, authority and unresolved actions recorded; tool-specific requirements only when expressly accepted and applicable |
 | Source and review authority | Foundation policy, accountable owner and effective GitHub controls | Actual accepted source and required check state |
+| Former project site addresses | `node --test tests/store-redirect.mjs tests/lifters-redirect.mjs tests/legacy-paths.mjs`; after publication `LIVE=1 node --test tests/deployed.mjs` | Every landing page and the fallback agree; installer copies match their pinned digests; published bytes equal the tested revision |
 | README acceptance | README Architect Gold profile | Verified assets, navigation, first success, rendering and editorial acceptance |
 
 Use Git, Bash and Python 3 for producer-only tests from the repository root.
