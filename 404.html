@@ -5,24 +5,49 @@
 <title>Page moved</title>
 <meta name="robots" content="noindex">
 <script>
+// Where each former project site went. Keys are lower case: the first path
+// segment is matched without regard to case, as project site names once were.
 var moved = {
-  "UORust": "https://uor-foundation.github.io/Lifters/",
+  "uorust": "https://uor-foundation.github.io/Lifters/",
   "5-levels-of-uor": "https://github.com/The-UOR-Foundation-Archive/5-levels-of-uor",
-  "The-Foundry": "https://github.com/The-UOR-Foundation-Archive/The-Foundry",
+  "the-foundry": "https://github.com/The-UOR-Foundation-Archive/The-Foundry",
   "atlas-12288": "https://github.com/The-UOR-Foundation-Archive/atlas-12288",
+  "atlas-embeddings": "https://the-uor-foundation-archive.github.io/atlas-embeddings/",
   "calculator-example": "https://github.com/UOR-Foundation/prismpm/tree/main/examples/calculator-example",
+  "foundry-web": "https://the-uor-foundation-archive.github.io/foundry-web/",
   "grimoirelab-discord": "https://github.com/UOR-Foundation/community/tree/main/grimoirelab-discord",
   "holo-search": "https://github.com/UOR-Foundation/prism-registry/tree/main/holo-search",
   "ooo": "https://github.com/UOR-Foundation/uor-framework/tree/main/research/ooo",
   "prism-app-store": "https://uor-foundation.github.io/prism-registry/store/",
   "prism-code": "https://github.com/UOR-Foundation/prismpm/tree/main/examples/dataflow-policy",
   "prism-devrel": "https://github.com/UOR-Foundation/prismpm/tree/main/devrel",
+  "q": "https://github.com/UOR-Foundation/community/tree/main/q",
   "research": "https://github.com/The-UOR-Foundation-Archive/research",
   "uor-addr": "https://github.com/UOR-Foundation/prism/tree/main/uor-addr",
   "uor-comms": "https://github.com/The-UOR-Foundation-Archive/uor-comms"
 };
-var first = location.pathname.split("/")[1];
-if (moved[first]) { location.replace(moved[first]); }
+// Former sites whose last published build is still served from the archive.
+// A link below the landing page keeps its path there, and a running copy is
+// given the query and fragment it was sent.
+var archive = "https://the-uor-foundation-archive.github.io/";
+var kept = ["atlas-embeddings", "calculator-example", "foundry-web", "holo-search", "prism-code", "prism-devrel", "q", "uor-addr", "uor-comms"];
+// Project sites served here today. Their paths are case sensitive, so a link
+// that spells one differently is sent to the same page under the exact name.
+var sites = ["Lifters", "community", "compression", "foundry", "prism", "prism-registry", "prismpm", "template", "uor-framework", "uor-r4"];
+var parts = location.pathname.split("/");
+var first = parts[1] || "";
+var name = first.toLowerCase();
+var rest = parts.slice(2).join("/");
+var tail = (location.search || "") + (location.hash || "");
+var site = sites.filter(function (s) { return s.toLowerCase() === name; })[0];
+var landing = rest === "" || rest === "index.html";
+if (site) {
+  if (site !== first) { location.replace("https://uor-foundation.github.io/" + site + "/" + rest + tail); }
+} else if (kept.indexOf(name) >= 0 && !landing) {
+  location.replace(archive + name + "/" + rest + tail);
+} else if (moved[name]) {
+  location.replace(moved[name] + (moved[name].indexOf(archive) === 0 ? tail : ""));
+}
 </script>
 </head>
 <body>
