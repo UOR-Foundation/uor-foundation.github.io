@@ -29,7 +29,7 @@ const former = {
   'calculator-example': {to: 'https://github.com/UOR-Foundation/prismpm/tree/main/examples/calculator-example', kept: true},
   'foundry-web': {to: archive + 'foundry-web/', kept: true},
   'grimoirelab-discord': {to: 'https://github.com/UOR-Foundation/community/tree/main/grimoirelab-discord'},
-  'holo-search': {to: 'https://github.com/UOR-Foundation/prism-registry/tree/main/holo-search', kept: true},
+  'holo-search': {to: archive + 'holo-search/', kept: true},
   'ooo': {to: 'https://github.com/UOR-Foundation/uor-framework/tree/main/research/ooo'},
   'prism-app-store': {to: origin + 'prism-registry/store/'},
   'prism-code': {to: 'https://github.com/UOR-Foundation/prismpm/tree/main/examples/dataflow-policy', kept: true},
@@ -95,6 +95,22 @@ test('the atlas-embeddings documentation keeps deep links', () => {
 test('the published q kernel address opens the archived copy', () => {
   assert.deepEqual(fallback('/q/app.holo'), [archive + 'q/app.holo']);
   assert.ok(read('q/index.html').includes(`href="${archive}q/app.holo"`));
+});
+
+test('Holo Search keeps the address a frame sends it', () => {
+  const page = read('holo-search/index.html');
+  const inline = page.match(/<script>([\s\S]+?)<\/script>/)[1];
+  for (const [search, hash] of [['', ''], ['?r=holo%3A%2F%2Fcalculator', ''], ['?r=blake3:8408e089', '#open']]) {
+    const seen = [];
+    runInNewContext(inline, {location: {search, hash, replace: to => seen.push(to)}});
+    assert.deepEqual(seen, [archive + 'holo-search/' + search + hash]);
+    // The same address reaches the same place if only the fallback answers.
+    assert.deepEqual(fallback('/holo-search/' + search + hash), [archive + 'holo-search/' + search + hash]);
+    assert.deepEqual(fallback('/Holo-Search/index.html' + search + hash), [archive + 'holo-search/' + search + hash]);
+  }
+  // Without scripting the landing page still opens the application.
+  assert.match(page, /<noscript><meta http-equiv="refresh" content="0; url=https:\/\/the-uor-foundation-archive\.github\.io\/holo-search\/"><\/noscript>/);
+  assert.ok(page.includes('href="https://github.com/UOR-Foundation/prism-registry/tree/main/holo-search"'));
 });
 
 test('a project site spelled with its former capitalisation opens the same page', () => {
