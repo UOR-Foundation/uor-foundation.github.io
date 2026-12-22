@@ -72,7 +72,7 @@ const tracked = execFileSync('git', ['ls-files', '--', '*/index.html'], {cwd: ne
 const pages = tracked.split('\n').filter(path => /^[^/]+\/index\.html$/.test(path)).map(path => path.split('/')[0]);
 
 test('every landing page in the repository is covered by this table', () => {
-  assert.deepEqual([...pages].sort(), [...Object.keys(former), 'UOR-Framework'].sort());
+  assert.deepEqual([...pages].sort(), [...Object.keys(former), 'UOR-Framework', 'forge'].sort());
 });
 
 test('no landing page collides with another or with a live project site', () => {
@@ -132,6 +132,26 @@ test('a project site spelled with its former capitalisation opens the same page'
   ]) {
     assert.deepEqual(fallback(address), [expected], address);
   }
+});
+
+test('the forge project site opens foundry and keeps the path', () => {
+  for (const [path, to] of [['forge/index.html', origin + 'foundry/'], ['forge/app/index.html', origin + 'foundry/app/']]) {
+    const page = read(path);
+    assert.equal(page.match(/http-equiv="refresh" content="0; url=([^"]+)"/)?.[1], to);
+    assert.equal(page.match(/rel="canonical" href="([^"]+)"/)?.[1], to);
+    assert.ok(page.includes(`<a href="${to}">`));
+    assert.ok(page.includes('<meta name="robots" content="noindex">'));
+  }
+  for (const [address, expected] of [
+    ['/forge', origin + 'foundry/'],
+    ['/forge/', origin + 'foundry/'],
+    ['/forge/app/', origin + 'foundry/app/'],
+    ['/Forge/app/index.html', origin + 'foundry/app/index.html'],
+    ['/FORGE/app/app.holo?v=3#open', origin + 'foundry/app/app.holo?v=3#open'],
+  ]) {
+    assert.deepEqual(fallback(address), [expected], address);
+  }
+  for (const address of ['/forge-2/', '/forged/', '/foundry/missing']) assert.deepEqual(fallback(address), [], address);
 });
 
 test('a missing page inside a live project site never redirects to itself', () => {
