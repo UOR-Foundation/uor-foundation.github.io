@@ -74,3 +74,9 @@ test('every archived build the fallback sends links to still answers', {skip: !l
     assert.equal(response.status, 200, address);
   }
 });
+
+test('the organization root serves the committed page', {skip: !live}, async () => {
+  const {response, bytes} = await get('/');
+  assert.equal(response.status, 200);
+  assert.equal(sha256(bytes), sha256(committed('index.html')));
+});

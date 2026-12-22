@@ -145,3 +145,11 @@ test('unknown and merely similar names stay on the fallback page', () => {
     assert.deepEqual(fallback(address), [], address);
   }
 });
+
+test('the organization root opens the Foundation website', () => {
+  const page = read('index.html');
+  assert.equal(page.match(/http-equiv="refresh" content="0; url=([^"]+)"/)?.[1], 'https://uor.foundation/');
+  assert.equal(page.match(/rel="canonical" href="([^"]+)"/)?.[1], 'https://uor.foundation/');
+  assert.ok(page.includes('<a href="https://uor.foundation/">'));
+  assert.deepEqual(fallback('/'), []);
+});
