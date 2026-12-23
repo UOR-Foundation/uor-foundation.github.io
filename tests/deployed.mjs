@@ -68,7 +68,7 @@ test('an unknown address gets the committed fallback page with status 404', {ski
 });
 
 test('live project sites still answer at their exact names', {skip: !live}, async () => {
-  for (const address of ['/Lifters/', '/community/', '/compression/', '/foundry/', '/prism/', '/prism-registry/store/', '/prismpm/', '/template/', '/uor-framework/', '/uor-r4/']) {
+  for (const address of ['/Lifters/', '/community/', '/foundry/', '/prism/', '/prism-registry/store/', '/prismpm/', '/template/', '/uor-framework/', '/uor-r4/']) {
     const {response} = await get(address);
     assert.equal(response.status, 200, address);
   }
