@@ -27,6 +27,7 @@ const former = {
   'atlas-12288': {to: archived('atlas-12288')},
   'atlas-embeddings': {to: archive + 'atlas-embeddings/', kept: true},
   'calculator-example': {to: 'https://github.com/UOR-Foundation/prismpm/tree/main/examples/calculator-example', kept: true},
+  'compression': {to: archive + 'compression/', kept: true},
   'foundry-web': {to: archive + 'foundry-web/', kept: true},
   'grimoirelab-discord': {to: 'https://github.com/UOR-Foundation/community/tree/main/grimoirelab-discord'},
   'holo-search': {to: archive + 'holo-search/', kept: true},
@@ -79,7 +80,7 @@ test('no landing page collides with another or with a live project site', () => 
   const names = pages.map(name => name.toLowerCase());
   assert.equal(new Set(names).size, names.length);
   // A directory named exactly like a live project site is shadowed by that site.
-  for (const live of ['Lifters', 'community', 'compression', 'foundry', 'prism', 'prism-registry', 'prismpm', 'template', 'uor-framework', 'uor-r4']) {
+  for (const live of ['Lifters', 'community', 'foundry', 'prism', 'prism-registry', 'prismpm', 'template', 'uor-framework', 'uor-r4']) {
     assert.equal(pages.includes(live), false, live);
   }
 });
