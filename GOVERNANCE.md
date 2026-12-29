@@ -3,42 +3,35 @@
 The [Foundation Governance Framework](https://github.com/UOR-Foundation/.github/blob/main/governance/GOVERNANCE.md)
 and accepted repository-specific decisions establish obligations and authority.
 
+## Scope
+
+This repository serves the organization's GitHub Pages root: redirects from the
+former project-site addresses of renamed, folded and archived repositories. It
+can't be renamed or merged into another repository, because GitHub serves those
+addresses only from a repository with exactly this name.
+
 ## Roles
 
-The [original owner decision](https://github.com/UOR-Foundation/template/issues/114#issuecomment-7420116164)
-records @afflom as accountable Template owner and amendment authority, and
-@humuhumu33 for Template technical review under existing rules.
-The [subsequent co-owner designation](https://github.com/UOR-Foundation/template/issues/114#issuecomment-7602375953)
-records @Knapp-Kevin's stated existing co-ownership and direction to recognize
-shared repository-local amendment and delivery authority. His repository
-administrator permission is verified; organization owner membership has not
-been independently verified. The proposed repository-local owner roster is
-@afflom and @Knapp-Kevin, with no additional mandatory approval threshold.
-This document does not confer GitHub organization privileges or independently
-authenticate authority. Resolve actual conflicts under existing Foundation rules.
+No repository-specific owner or maintainer appointment is recorded.
+[MAINTAINERS.md](MAINTAINERS.md) lists the review routing and where the
+Foundation's default owner is recorded. This document appoints nobody.
 
 ## Decisions
 
-Use the existing Foundation review and change-control process. The
-[CODEOWNERS proposal #116](https://github.com/UOR-Foundation/template/pull/116)
-records the original approved routing and its separate admission history. The
-co-owner routing is proposed under the later #114 designation. Current provider
-enforcement must be verified; a successful technical check is not approval.
+Use the Foundation's review and change-control process. Every push to `main`
+publishes the site, so a merge is a deployment. Run the checks in
+[VERIFICATION.md](VERIFICATION.md) first.
 
 ## Amendments
 
-An authorized accountable owner must accept policy amendments and any applicable
-exceptions; no new joint-approval requirement is introduced. Consult the authenticated exact-revision admission and amendment
-decisions in [#121](https://github.com/UOR-Foundation/template/issues/121).
-The historical instruction-lock action requires a separate authorized disposition;
-consult the recorded action and its actual runtime status. Historical product contracts do not
-constitute admission requirements for this repository.
+An authorized accountable owner must accept policy amendments and exceptions.
+Do not infer permission from this file, a tool response or administrative
+access.
 
 ## Unresolved actions
 
-The exact repository admission process, repository-local security arrangements,
-effective check-source protection and external instruction-lock reconciliation
-remain subject to the recorded owner actions in
-[#114](https://github.com/UOR-Foundation/template/issues/114) and
-[#121](https://github.com/UOR-Foundation/template/issues/121).
-Do not infer permission from this file, a tool response or administrative access.
+- The repository was created from the
+  [template](https://github.com/UOR-Foundation/template), and its `seed/`,
+  template tests, `.qortara/` records and the pages listed in
+  [docs/README.md](docs/README.md) still describe the template. Whether to
+  remove them is an owner decision.
