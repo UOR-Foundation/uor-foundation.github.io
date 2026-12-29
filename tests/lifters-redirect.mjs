@@ -21,11 +21,11 @@ test('UORust landing page and fallback point to Lifters without a loop', () => {
 });
 
 // Raw installer URLs must serve scripts. Pin the files to UOR-Foundation/Lifters
-// 949748ce931f8fa1304b799cdaa2697160cdb702, including its MIT license.
+// 76d6b3863bfe53e0bfb86b46b869c302c57f8714, including its MIT license.
 test('legacy downloads match the merged Lifters sources byte for byte', () => {
   for (const [file, digest] of Object.entries({
-    'install.sh': '59987e911c8e81dead53355021786b4d514685f6b9de9007a3cc0429e2139a94',
-    'install.ps1': '23001040d39af2da16d92960ff7c63048931872dd16b5f3a5f28a238cc88dfb5',
+    'install.sh': 'b11a086222113d55bfebe3df20a3dfcb564625ff5493111656a88e6f3ac69629',
+    'install.ps1': 'b19b4dfe146b13d57d0f99a14b2189d264f05f478150f216389f0ef30ddc1443',
     'LICENSE-MIT': 'b65b82603a4875244eaecc241d1666217ae7d9f8bf4ad3e7b1ac88d8888126ee',
   })) {
     assert.equal(createHash('sha256').update(read('UORust/' + file)).digest('hex'), digest, file);

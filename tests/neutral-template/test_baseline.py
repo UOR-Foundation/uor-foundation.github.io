@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-WORKFLOW = Path(os.environ.get('WORKFLOW', HERE.parents[1] / 'seed/.github/workflows/repository-baseline.yml'))
+WORKFLOW = Path(os.environ.get('WORKFLOW', HERE / 'repository-baseline.yml'))
 # Extract the single reviewed inline shell block; no third-party test dependency.
 lines = WORKFLOW.read_text().splitlines()
 starts = [i for i, line in enumerate(lines) if line == '        run: |']

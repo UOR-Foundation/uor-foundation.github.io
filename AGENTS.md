@@ -89,8 +89,9 @@ protected admission.
 
 ## Producer-specific qualification
 
-This repository maintains the neutral seed and producer tests. Use the
-[producer verification map](VERIFICATION.md). No downstream repository,
+The neutral seed is kept in the
+[template](https://github.com/UOR-Foundation/template), not here. For this site,
+use the [verification map](VERIFICATION.md). No downstream repository,
 product, build, test, package, release, migration or approval is a prerequisite
 for Template qualification or release. Preserve applicable Foundation policy,
 repository-local authority and required checks. Changes to existing provider

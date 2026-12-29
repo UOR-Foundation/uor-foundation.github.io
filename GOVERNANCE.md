@@ -31,7 +31,7 @@ access.
 ## Unresolved actions
 
 - The repository was created from the
-  [template](https://github.com/UOR-Foundation/template), and its `seed/`,
-  template tests, `.qortara/` records and the pages listed in
+  [template](https://github.com/UOR-Foundation/template). The copied `seed/` was
+  removed on 2026-12-29. The `.qortara/` records and the pages listed in
   [docs/README.md](docs/README.md) still describe the template. Whether to
   remove them is an owner decision.

@@ -14,7 +14,7 @@ obligations and cannot block Template qualification or release.
 ## Distribution boundary
 
 Keep producer records at the repository root and reusable defaults in
-[seed/](../../seed/). Native repository creation is appropriate only when
+[seed/](https://github.com/UOR-Foundation/template/tree/main/seed). Native repository creation is appropriate only when
 the selected content is safe to copy. An approved committed seed subtree
 can be exported with ordinary Git. No custom generator is required.
 Recipient identity, ownership, security, applicable checks and evidence
@@ -28,7 +28,7 @@ access path. Authorized native Qortara and connected plugin/MCP capabilities
 enhance governance; the proposed producer policy requires evidence outcomes,
 not a particular runtime, except for expressly accepted applicable tool-specific
 obligations. No route waives mandatory checks. See
-[seed/AGENTS.md](../../seed/AGENTS.md). Do not introduce another bootstrap
+[seed/AGENTS.md](https://github.com/UOR-Foundation/template/blob/main/seed/AGENTS.md). Do not introduce another bootstrap
 cycle or infer authority from an available tool.
 
 ## Independent admission

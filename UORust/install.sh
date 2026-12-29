@@ -22,6 +22,9 @@ install_dir=${UORUST_INSTALL_DIR:-${HOME:?}/.local/bin}
 version=${UORUST_VERSION:-}
 version=${version#v}
 
+# Building from source: the release tag when a version is set, else the default branch.
+source_build="cargo install --locked --git https://github.com/$repository${version:+ --tag v$version} uorust"
+
 say() { printf 'uorust-install: %s\n' "$*" >&2; }
 die() {
   say "$*"
@@ -31,12 +34,12 @@ die() {
 case $(uname -s) in
   Linux) os=unknown-linux-gnu ;;
   Darwin) os=apple-darwin ;;
-  *) die "no release archive for $(uname -s); on Windows run install.ps1, elsewhere: cargo install --locked uorust" ;;
+  *) die "no release archive for $(uname -s); on Windows run install.ps1, elsewhere: $source_build" ;;
 esac
 case $(uname -m) in
   x86_64 | amd64) arch=x86_64 ;;
   aarch64 | arm64) arch=aarch64 ;;
-  *) die "no release archive for $(uname -m); build from source: cargo install --locked uorust" ;;
+  *) die "no release archive for $(uname -m); build from source: $source_build" ;;
 esac
 # A macOS shell under Rosetta reports x86_64 on Apple silicon: take the native build.
 if [ "$os" = apple-darwin ] && [ "$arch" = x86_64 ] && [ "$(sysctl -n sysctl.proc_translated 2>/dev/null || echo 0)" = 1 ]; then
