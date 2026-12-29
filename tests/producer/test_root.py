@@ -11,11 +11,13 @@ for line in lines[starts[0]+1:]:
  body.append(line[10:] if line else '')
 assert body, 'missing producer shell body'
 SCRIPT='\n'.join(body)
+FILES='README.md AGENTS.md CLAUDE.md GOVERNANCE.md SECURITY.md ARCHITECTURE_INDEX.md docs/README.md VERIFICATION.md LICENSE CONTRIBUTING.md CODE_OF_CONDUCT.md'.split()
 class Tests(unittest.TestCase):
  def setUp(self):
   self.temp=tempfile.TemporaryDirectory(); self.addCleanup(self.temp.cleanup); self.p=pathlib.Path(self.temp.name)
-  shutil.copytree(SOURCE/'seed',self.p,dirs_exist_ok=True)
-  shutil.copytree(SOURCE/'seed',self.p/'seed')
+  for name in FILES+['CHANGELOG.md']:
+   (self.p/name).parent.mkdir(parents=True,exist_ok=True);shutil.copy(SOURCE/name,self.p/name)
+  (self.p/'.github').mkdir()
   shutil.copytree(SOURCE/'tests',self.p/'tests',ignore=shutil.ignore_patterns('__pycache__'))
   (self.p/'.github/CODEOWNERS').write_text('* @fixture-owner\n'); (self.p/'MAINTAINERS.md').write_text('# Fixture maintainer\n')
   self.git('init','-qb','main');self.git('config','user.name','Fixture');self.git('config','user.email','fixture@example.invalid');self.base=self.commit('initial')

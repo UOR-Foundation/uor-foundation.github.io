@@ -53,9 +53,9 @@ again by the next build.
 ## Other contents
 
 The repository was created from the Foundation
-[template](https://github.com/UOR-Foundation/template). Its governance files,
-`seed/` and the tests under `tests/neutral-template/` and `tests/producer/`
-come from there; see [VERIFICATION.md](VERIFICATION.md).
+[template](https://github.com/UOR-Foundation/template). Its governance files and
+the tests under `tests/neutral-template/` and `tests/producer/` come from there;
+see [VERIFICATION.md](VERIFICATION.md).
 
 ## License
 

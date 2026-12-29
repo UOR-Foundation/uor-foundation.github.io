@@ -1,5 +1,5 @@
-# Producer-side neutral seed regression, not recipient admission.
-name: neutral template qualification
+# Checks that the committed documents are present and that changes have clean whitespace.
+name: repository baseline
 on:
   pull_request:
   push:
@@ -11,7 +11,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   regression:
-    name: neutral seed regression
+    name: repository baseline
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -21,9 +21,7 @@ jobs:
           fetch-depth: 0
       - name: Run local fixture regressions
         run: python3 tests/neutral-template/test_baseline.py
-      - name: Qualify committed seed export and initial repository
-        run: python3 tests/neutral-template/test_seed.py
-      - name: Qualify producer root at tested revision
+      - name: Check the documents and changed whitespace at the tested revision
         shell: bash
         env:
           PR_BASE: ${{ github.event.pull_request.base.sha }}
@@ -46,5 +44,5 @@ jobs:
             git --no-replace-objects cat-file blob "$oid" | iconv -f UTF-8 -t UTF-8 >/dev/null
             git --no-replace-objects cat-file blob "$oid" | LC_ALL=C grep -a '[^[:space:]]' >/dev/null
           done
-      - name: Regression-test producer root guard
+      - name: Regression-test the document check
         run: python3 tests/producer/test_root.py
