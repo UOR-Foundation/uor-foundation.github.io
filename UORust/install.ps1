@@ -19,11 +19,15 @@ $repository = if ($env:UORUST_REPOSITORY) { $env:UORUST_REPOSITORY } else { 'UOR
 $installDir = if ($env:UORUST_INSTALL_DIR) { $env:UORUST_INSTALL_DIR } else { Join-Path $env:LOCALAPPDATA 'Programs\uorust\bin' }
 $version = if ($env:UORUST_VERSION) { $env:UORUST_VERSION.TrimStart('v') } else { '' }
 
+# Building from source: the release tag when a version is set, else the default branch.
+$tag = if ($version) { " --tag v$version" } else { '' }
+$sourceBuild = "cargo install --locked --git https://github.com/$repository$tag uorust"
+
 $arch = [System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture
 switch ($arch) {
   'X64' { $target = 'x86_64-pc-windows-msvc' }
   'Arm64' { $target = 'x86_64-pc-windows-msvc' } # runs under Windows' x64 emulation
-  default { throw "uorust-install: no release archive for $arch; build from source: cargo install --locked uorust" }
+  default { throw "uorust-install: no release archive for $arch; build from source: $sourceBuild" }
 }
 $archive = "uorust-$target.zip"
 $base = if ($version) { "https://github.com/$repository/releases/download/v$version" } else { "https://github.com/$repository/releases/latest/download" }
