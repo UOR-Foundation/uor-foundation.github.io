@@ -1,5 +1,7 @@
 # uor-foundation.github.io
 
+![UOR Foundation Prism of Refraction banner](docs/assets/prism-of-refraction.webp)
+
 **Keeps old `https://uor-foundation.github.io/<name>/` addresses working after a
 repository is renamed, folded into another repository or archived.**
 

@@ -1,33 +1,14 @@
-# Template producer verification
-
-This is the producer's verification map, not the recipient's accepted map in
-[seed/VERIFICATION.md](seed/VERIFICATION.md).
+# Repository verification
 
 | Obligation | Mechanism | Expected result |
 | --- | --- | --- |
-| Root hygiene | Producer workflow: committed documents and changed whitespace | Exit 0 on exact tested Git revision |
-| Seed baseline | `python3 tests/neutral-template/test_baseline.py` | All regressions pass, including planted failures |
-| Export and bootstrap | `python3 tests/neutral-template/test_seed.py` | Export equals committed seed; fresh recipient and docs change pass |
-| Governance and architecture | Inspect accepted policy, architecture entrypoints and registered pages; use applicable qualified checks | Exact-revision evidence, authority and unresolved actions recorded; tool-specific requirements only when expressly accepted and applicable |
-| Source and review authority | Foundation policy, accountable owner and effective GitHub controls | Actual accepted source and required check state |
 | Former project site addresses | `node --test tests/store-redirect.mjs tests/lifters-redirect.mjs tests/legacy-paths.mjs`; after publication `LIVE=1 node --test tests/deployed.mjs` | Every landing page and the fallback agree; installer copies match their pinned digests; published bytes equal the tested revision |
-| README acceptance | README Architect Gold profile | Verified assets, navigation, first success, rendering and editorial acceptance |
+| Committed documents and changed whitespace | [Hosted workflow](.github/workflows/neutral-template.yml), on pull requests and pushes to `main` | Exit 0 on the exact tested revision |
+| Inherited template seed | `python3 tests/neutral-template/test_baseline.py`, `python3 tests/neutral-template/test_seed.py`, `python3 tests/producer/test_root.py` | All pass; they qualify the copied `seed/`, not this site |
 
-Use Git, Bash and Python 3 for producer-only tests from the repository root.
-No downstream repository or product technology is required by neutral qualification.
-Review source before executing tests. The seed's hygiene check does not
-attest product correctness or policy authority.
+The redirect tests need Node.js. The template tests need Git, Bash and
+Python 3. The hosted workflow does not run the redirect tests, so run them
+before merging. A merge to `main` publishes the site: check the published bytes
+afterwards with the `LIVE=1` command above.
 
-## Independent admission
-
-Qualify this repository and its reusable seed using local fixtures and actual
-provider evidence. Do not require any downstream project's qualification,
-release, migration, consent or availability. Establish an authorized, effective
-replacement for the obsolete product-specific required status before admission;
-verify applicable Foundation controls, source identity and repository-local
-lock/authority reconciliation. No bypass is authorized.
-
-See [qualification](docs/neutral-template-qualification.md) and
-[transition holds](docs/neutral-root-transition.md). Historical source and
-legacy obligations remain preserved in their original records; they do not
-constitute a neutral Template qualification gate.
+Record what was actually run, on which revision, and what was not.
