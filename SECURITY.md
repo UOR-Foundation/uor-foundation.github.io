@@ -26,9 +26,7 @@ release, disclosure and post-incident review, with severity-specific
 response targets. Follow the authoritative policy rather than inventing
 local targets or creating a competing incident process.
 
-The repository-specific incident triage owner or delegation is
-NOT_ESTABLISHED. Escalate unresolved responsibility through the Foundation
-policy and [repository governance](GOVERNANCE.md).
+The Foundation security policy is the default incident triage and response process. Where independent local delegation is not recorded, escalate responsibility through the Foundation policy and [repository governance](GOVERNANCE.md); no new appointment is implied.
 
 ## Supported versions
 

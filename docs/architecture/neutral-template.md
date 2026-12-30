@@ -1,5 +1,7 @@
 # Technology-neutral template architecture
 
+Status: historical
+
 Status and authenticated admission decisions are tracked under [#121](https://github.com/UOR-Foundation/template/issues/121).
 
 ## Dependency invariant

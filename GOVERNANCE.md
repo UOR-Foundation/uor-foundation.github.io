@@ -30,8 +30,14 @@ access.
 
 ## Unresolved actions
 
-- The repository was created from the
-  [template](https://github.com/UOR-Foundation/template). The copied `seed/` was
-  removed on 2026-12-29. The `.qortara/` records and the pages listed in
-  [docs/README.md](docs/README.md) still describe the template. Whether to
-  remove them is an owner decision.
+- The copied Template instruction-lock action is preserved verbatim in
+  [historical records](docs/history/template-external-instruction-lock-8931c560d6673f1b327e.json).
+  The current repository has no `template.lock`; its actual AGENTS.md does not
+  match either of the copied record's file digests. Foundation Framework
+  §6.3 supersedes legacy universal Template contracts and Template-only
+  locks. This copied action is historical Template evidence, not an active
+  repository-specific lock or a verified reseal. Preserve the prior record
+  without claiming its acceptance or altering a real product lock.
+- Template-derived empty footprint journals are maintained as empty
+  repository genesis; they do not establish historical events. Retain real
+  redirect, installer integrity, review and deployment verification.
