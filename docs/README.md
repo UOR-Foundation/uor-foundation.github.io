@@ -19,3 +19,7 @@ not this site: [architecture/neutral-template.md](architecture/neutral-template.
 [neutral-root-transition.md](neutral-root-transition.md),
 [neutral-template-qualification.md](neutral-template-qualification.md) and
 [legacy-starter-transfer.md](legacy-starter-transfer.md).
+
+## Repository implementation boundaries
+
+- [Repository architecture and source boundaries](architecture/repository-boundaries.md).
